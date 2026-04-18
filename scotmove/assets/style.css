@@ -1,0 +1,209 @@
+/* ── Reset & base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #eef0f4;
+  color: #2c3e50;
+  font-size: 14px;
+}
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+.site-header {
+  background: #1a3a5c;
+  color: white;
+  padding: 22px 32px;
+}
+.site-header h1 { font-size: 1.75rem; font-weight: 700; margin-bottom: 6px; }
+.site-header p  { font-size: 0.88rem; opacity: 0.85; max-width: 520px; line-height: 1.5; }
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+.body-layout {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 20px;
+  padding: 20px 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.output-col { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+.card h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a3a5c;
+  margin-bottom: 4px;
+}
+.card h3 { font-size: 0.9rem; font-weight: 700; margin: 16px 0 8px; }
+
+.card-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* ── Inputs ────────────────────────────────────────────────────────────── */
+.input-section { margin-bottom: 20px; }
+
+.input-section label {
+  display: block;
+  font-size: 0.76rem;
+  color: #666;
+  margin: 10px 0 4px;
+}
+
+.input-section input[type="number"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #2c3e50;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input-section input[type="number"]:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.12);
+}
+
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #999;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.deposit-note {
+  font-size: 0.76rem;
+  color: #3498db;
+  margin-top: 7px;
+}
+
+/* Dash dropdown override */
+.Select-control {
+  border-radius: 6px !important;
+  border-color: #d0d5dd !important;
+  font-size: 0.9rem !important;
+  min-height: 36px !important;
+}
+
+/* ── Toggle buttons ────────────────────────────────────────────────────── */
+.toggle-group {
+  display: flex;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.toggle-btn {
+  padding: 6px 18px;
+  border: none;
+  background: white;
+  cursor: pointer;
+  font-size: 0.82rem;
+  color: #666;
+  transition: background 0.15s, color 0.15s;
+}
+.toggle-btn.active {
+  background: #1a3a5c;
+  color: white;
+  font-weight: 600;
+}
+
+/* ── KPI row ───────────────────────────────────────────────────────────── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 14px 16px;
+  text-align: center;
+}
+.kpi-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: #999;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.kpi-value { font-size: 1.45rem; font-weight: 700; }
+.kpi-neutral .kpi-value { color: #2c3e50; }
+.kpi-red     .kpi-value { color: #e74c3c; }
+.kpi-green   .kpi-value { color: #27ae60; }
+
+/* ── Cost table ────────────────────────────────────────────────────────── */
+.cost-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+.cost-table td { padding: 6px 8px; color: #555; }
+.cost-table td:nth-child(1) { width: 36%; }
+.cost-table td:nth-child(2) { width: 14%; text-align: right; font-weight: 600; color: #2c3e50; }
+.cost-table td:nth-child(3) { width: 36%; }
+.cost-table td:nth-child(4) { width: 14%; text-align: right; font-weight: 600; color: #2c3e50; }
+.cost-val.total             { color: #e74c3c !important; }
+
+/* ── Payments table ────────────────────────────────────────────────────── */
+.payments-tbl { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+.payments-tbl th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #999;
+  letter-spacing: 0.05em;
+  padding: 8px 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+.payments-tbl td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #f5f5f5;
+  color: #555;
+}
+.payments-tbl .selected-row td       { font-weight: 600; color: #2c3e50; }
+.payments-tbl td.bold                { font-weight: 700; color: #2c3e50; }
+.payments-tbl td.bold.highlight      { color: #e74c3c; font-size: 1.0rem; }
+
+/* ── Ad slots ──────────────────────────────────────────────────────────── */
+.ad-banner {
+  background: #f8f9fa;
+  border: 1px dashed #ccc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+.ad-leaderboard { width: 100%; height: 90px; margin: 0 auto; max-width: 1120px; }
+.ad-sidebar     { width: 100%; height: 250px; margin-top: 16px; }
+.ad-label       { text-transform: uppercase; }
+
+/* ── Misc ──────────────────────────────────────────────────────────────── */
+.subtitle    { font-size: 0.82rem; color: #3498db; margin-bottom: 4px; }
+.chart-note  { font-size: 0.75rem; color: #aaa; text-align: center; margin-top: 4px; }
+.footnote    { font-size: 0.75rem; color: #bbb; margin-top: 10px; }
+.section-title { color: #1a3a5c; }
+.icon        { font-size: 1rem; }
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media (max-width: 780px) {
+  .body-layout { grid-template-columns: 1fr; }
+  .kpi-row     { grid-template-columns: 1fr; }
+  .ad-sidebar  { height: 100px; }
+}
